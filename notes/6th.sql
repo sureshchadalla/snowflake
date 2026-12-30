@@ -1,0 +1,192 @@
+Snowflake Training
+                                 Class-6
+                            ------------------
+                           
+                            Joins  
+                            https://youtu.be/9W8cQVUY1cw
+
+
+                            Snowflake Training 
+							     Class-6
+							------------------
+							
+							Joins  
+							
+							
+Joins : In order to combine and fetch 2 or more tables data 
+
+Inner : the combination of matched values from both the tables it will fetch 
+left:  inner join + remaining values from left side table , if the value notmatch print as null 
+                    or 
+	  print all the values from left side table , matching values fom right side if not match print as null				
+right: inner join + remaining values from right side table , if the value not match print as null 
+                       or 
+	 print all the values from right side table , matching values fom left side if not match print as null	
+full: combination of right and left joins 
+
+self: the table it self if you want to perform any joins we are goin to use self join 
+       mainly hireacial data (emp id --manger id ) 
+cross : its multiply with both tables (3*5) or permutations and combinations 
+
+
+
+https://github.com/  --> create account 
+
+https://git-scm.com/install/windows  --> install software 
+
+https://code.visualstudio.com/download?_exp_download=fb315fc982 --> vs code 
+
+
+
+
+CREATE TABLE  TAB_A  (ID INT) ;
+
+CREATE TABLE  TAB_B  (ID INT) ;
+
+
+INSERT INTO TAB_A (ID) VALUES (1),(3),(4),(5),(6) ;
+
+
+INSERT INTO TAB_B (id) VALUES
+(1),
+(2),
+(3),
+(6),
+(7),
+(8);
+
+
+SELECT * FROM TAB_A   ;
+
+SELECT * FROM TAB_B   ;
+
+
+
+SELECT A.* , B.* 
+   FROM TAB_A   A  INNER JOIN TAB_B  B  
+    ON  A.ID = B.ID ;
+
+SELECT A.* , B.* 
+   FROM TAB_A   A  LEFT JOIN TAB_B  B  
+    ON  A.ID = B.ID ;
+
+
+SELECT A.* , B.* 
+   FROM TAB_A   A  RIGHT JOIN TAB_B  B  
+    ON  A.ID = B.ID ;
+
+
+SELECT A.* , B.* 
+   FROM TAB_A   A  FULL JOIN TAB_B  B  
+    ON  A.ID = B.ID ;
+
+SELECT A.* , B.* 
+   FROM TAB_A   A  CROSS JOIN TAB_B  B  ;
+
+
+
+   SELECT * FROM EMPLOYEES;
+
+
+   SELECT * FROM DEPARTMENTS ; 
+
+   UPDATE DEPARTMENTS 
+      SET DEPARTMENT_ID = 100 
+      WHERE DEPARTMENT_ID =10
+
+
+
+
+   SELECT X.EMPLOYEE_ID,
+          X.FIRST_NAME,
+          X.SALARY,
+          X.DEPARTMENT_ID,
+          Y.DEPARTMENT_NAME 
+   
+   FROM EMPLOYEES X INNER JOIN DEPARTMENTS Y
+        ON X.DEPARTMENT_ID = Y.DEPARTMENT_ID
+
+
+    
+   SELECT X.EMPLOYEE_ID,
+          X.FIRST_NAME,
+          X.SALARY,
+          X.DEPARTMENT_ID,
+          Y.DEPARTMENT_NAME 
+   FROM EMPLOYEES X LEFT JOIN DEPARTMENTS Y
+        ON X.DEPARTMENT_ID = Y.DEPARTMENT_ID
+
+
+
+
+
+   SELECT X.EMPLOYEE_ID,
+          X.FIRST_NAME,
+          X.SALARY,
+          X.DEPARTMENT_ID,
+          Y.DEPARTMENT_NAME 
+   FROM EMPLOYEES X RIGHT JOIN DEPARTMENTS Y
+        ON X.DEPARTMENT_ID = Y.DEPARTMENT_ID
+
+
+        
+   SELECT X.EMPLOYEE_ID,
+          X.FIRST_NAME,
+          X.SALARY,
+          X.DEPARTMENT_ID,
+          Y.DEPARTMENT_NAME 
+   FROM EMPLOYEES X FULL JOIN DEPARTMENTS Y
+        ON X.DEPARTMENT_ID = Y.DEPARTMENT_ID
+
+
+        -----------------
+
+         SELECT X.EMPLOYEE_ID,
+          X.FIRST_NAME,
+          X.SALARY,
+          X.DEPARTMENT_ID,
+          Y.DEPARTMENT_NAME,
+          C.CITY 
+   FROM EMPLOYEES X INNER JOIN DEPARTMENTS Y
+        ON X.DEPARTMENT_ID = Y.DEPARTMENT_ID
+        INNER JOIN LOCATIONS C 
+        ON Y.LOCATION_ID = C.LOCATION_ID
+
+
+SELECT * FROM EMPLOYEES;
+
+
+-- Self join to get employee with manager name
+SELECT 
+    e.employee_id AS emp_id,
+    e.first_name   AS emp_name,
+    m.employee_id AS mgr_id,
+    m.first_name   AS mgr_name
+FROM employees e
+ JOIN employees m
+    ON e.manager_id = m.employee_id
+ORDER BY e.employee_id;
+
+
+
+-- Create TEAMS table
+CREATE OR REPLACE TABLE TEAMS (
+    team_name STRING
+);
+
+-- Insert values
+INSERT INTO TEAMS (team_name) VALUES
+('SRH'),
+('CHN'),
+('RCB'),
+('GT');
+
+
+-- Cross join TEAMS with itself
+SELECT 
+    t1.team_name AS team1,
+    t2.team_name AS team2
+FROM TEAMS t1
+CROSS JOIN TEAMS t2
+WHERE  t1.team_name <  t2.team_name
+--ORDER BY team1, team2;
