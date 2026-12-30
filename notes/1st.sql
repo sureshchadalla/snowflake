@@ -1,5 +1,21 @@
 Snowflake Training 
 							Snowflake 
+
+
+							Snowflake Training
+                                 Class-1
+                            ---------------------
+                           
+                            Snowflake
+        1. It is cloud based data ware house platform
+        2. It built on top of AWS /Azure /GCP
+        3. Data storage /data processing and data analytical solutions
+        4. It supports structured / semi structured and un structured data
+        5. It is a SAAS (software as a service model)
+
+https://youtu.be/6QFoAlO9CJY?si=QZP-0f3qukwL2bfx
+
+
 		1. It is cloud based data ware house platform 
 		2. It built on top of AWS /Azure /GCP 
 		3. Data storage /data processing and data analytical solutions 
@@ -219,3 +235,6 @@ TRUNCATE TABLE college.mits.student;
 
 -- Step 8: Perform DROP (remove table completely)
 DROP TABLE college.mits.student;
+
+
+
